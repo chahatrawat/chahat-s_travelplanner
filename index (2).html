@@ -1,0 +1,392 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Chahat's travels — AI-Powered Travel Itinerary Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+      <span class="nav-logo-text">CHAHAT'S<span>travels</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#planner">Plan a Trip</a>
+      <a href="#features">Features</a>
+      <a href="#stats">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <i id="themeIcon" class="fa-solid fa-moon"></i>
+      </button>
+      <button class="nav-cta" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Start Planning
+      </button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#planner" onclick="closeMenu()">Plan a Trip</a>
+  <a href="#features" onclick="closeMenu()">Features</a>
+  <a href="#stats" onclick="closeMenu()">About</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-bg-orb orb3"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-star"></i> Powered by Claude AI</div>
+    <h1>Plan Your Dream Trip <span class="gradient-text">in Seconds</span></h1>
+    <p>Tell us where you want to go and what you love — Chahat's travels builds a complete, personalised day-by-day itinerary with real places, local food, and insider tips.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-map-location-dot"></i> Build My Itinerary
+      </button>
+      <a href="#process" class="btn-outline">
+        <i class="fa-solid fa-circle-info"></i> How It Works
+      </a>
+    </div>
+    <div class="hero-card-grid">
+      <div class="hero-card">
+        <div class="hero-card-title">Custom plans in minutes</div>
+        <p>Get a ready-to-use day-by-day itinerary that matches your interests, budget, and travel style.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Local insights included</div>
+        <p>Discover top spots, best meals, and insider tips that make every trip feel authentic.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Packed with useful travel support</div>
+        <p>Receive packing advice, budget guidance, and seamless planning all in one place.</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" data-target="24800">0</div><div class="lbl">Trips Planned</div></div>
+      <div class="hero-stat"><div class="num" data-target="190">0</div><div class="lbl">Destinations</div></div>
+      <div class="hero-stat"><div class="num" data-target="18600">0</div><div class="lbl">Happy Travelers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNER FORM -->
+<section id="planner">
+  <div class="section-header">
+    <div class="section-label"><i class="fa-solid fa-map"></i> AI Trip Planner</div>
+    <h2 class="section-title">Build Your Itinerary</h2>
+    <p class="section-sub">Fill in your travel details and Claude AI will craft a real, personalised day-by-day plan — not a template.</p>
+    <div id="backendStatus" class="backend-status"><i class="fa-solid fa-circle-notch fa-spin"></i> Checking status…</div>
+  </div>
+  <div class="planner-wrap">
+    <div class="form-card">
+
+      <div class="error-banner" id="errorBanner">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="errorMsg">Something went wrong. Please try again.</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label><i class="fa-solid fa-user"></i> Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Rahul Mehta">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Email (optional)</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-location-dot"></i> Destination *</label>
+          <input type="text" id="destination" placeholder="e.g. Udaipur, Rajasthan">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-calendar-days"></i> Travel Date</label>
+          <input type="date" id="travelDate">
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-moon"></i> Number of Days *</label>
+          <select id="duration">
+            <option value="2">2 days</option>
+            <option value="3" selected>3 days</option>
+            <option value="4">4 days</option>
+            <option value="5">5 days</option>
+            <option value="7">7 days</option>
+            <option value="10">10 days</option>
+            <option value="14">14 days</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-indian-rupee-sign"></i> Total Budget (₹)</label>
+          <input type="number" id="budget" placeholder="e.g. 25000" min="0">
+        </div>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="interests-label"><i class="fa-solid fa-heart"></i> Your Interests</div>
+      <div class="interests-grid">
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i1" value="Food & Cuisine"><label for="i1"><i class="fa-solid fa-utensils"></i> Food & Cuisine</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i2" value="Adventure Sports"><label for="i2"><i class="fa-solid fa-person-hiking"></i> Adventure</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i3" value="History & Culture"><label for="i3"><i class="fa-solid fa-landmark"></i> History & Culture</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i4" value="Photography"><label for="i4"><i class="fa-solid fa-camera"></i> Photography</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i5" value="Nature & Wildlife"><label for="i5"><i class="fa-solid fa-leaf"></i> Nature</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i6" value="Shopping"><label for="i6"><i class="fa-solid fa-bag-shopping"></i> Shopping</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i7" value="Nightlife"><label for="i7"><i class="fa-solid fa-music"></i> Nightlife</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i8" value="Wellness & Spa"><label for="i8"><i class="fa-solid fa-spa"></i> Wellness</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i9" value="Art & Museums"><label for="i9"><i class="fa-solid fa-palette"></i> Art</label></div>
+        <div class="interest-chip"><input type="checkbox" name="interests" id="i10" value="Religious Sites"><label for="i10"><i class="fa-solid fa-place-of-worship"></i> Spiritual</label></div>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="pref-row">
+        <div class="pref-group">
+          <label class="pref-title"><i class="fa-solid fa-hotel"></i> Accommodation</label>
+          <div class="pref-options">
+            <div class="radio-opt"><input type="radio" name="accom" id="a1" value="Budget (Hostel/Guesthouse)"><label for="a1"><i class="fa-solid fa-bed"></i> Budget (Hostel/Guesthouse)</label></div>
+            <div class="radio-opt"><input type="radio" name="accom" id="a2" value="Standard (3-star Hotel)" checked><label for="a2"><i class="fa-solid fa-hotel"></i> Standard (3-star Hotel)</label></div>
+            <div class="radio-opt"><input type="radio" name="accom" id="a3" value="Luxury (4-5 star Hotel)"><label for="a3"><i class="fa-solid fa-star"></i> Luxury (4–5 star)</label></div>
+          </div>
+        </div>
+        <div class="pref-group">
+          <label class="pref-title"><i class="fa-solid fa-car"></i> Transport Style</label>
+          <div class="pref-options">
+            <div class="radio-opt"><input type="radio" name="transport" id="t1" value="Public Transport"><label for="t1"><i class="fa-solid fa-bus"></i> Public Transport</label></div>
+            <div class="radio-opt"><input type="radio" name="transport" id="t2" value="Private Cab / Rental" checked><label for="t2"><i class="fa-solid fa-car"></i> Private Cab / Rental</label></div>
+            <div class="radio-opt"><input type="radio" name="transport" id="t3" value="Self-Drive / Rented Bike"><label for="t3"><i class="fa-solid fa-motorcycle"></i> Self-Drive / Bike</label></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generateItinerary()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Generate AI Itinerary
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="section-header">
+    <div class="section-label"><i class="fa-solid fa-gears"></i> How it works</div>
+    <h2 class="section-title">Simple steps to plan your next adventure</h2>
+    <p class="section-sub">From destination ideas to a complete travel plan, Chahat's Travels makes the planning process fast, personalised, and stress-free.</p>
+  </div>
+  <div class="process-grid">
+    <article class="process-card">
+      <div class="process-step">1</div>
+      <h3>Tell us your travel vision</h3>
+      <p>Enter your destination, trip length, interests, and budget so the AI can create a plan designed just for you.</p>
+    </article>
+    <article class="process-card">
+      <div class="process-step">2</div>
+      <h3>AI crafts your itinerary</h3>
+      <p>Chahat’s assistant generates a day-by-day schedule with real attractions, dining spots, transport, and travel tips.</p>
+    </article>
+    <article class="process-card">
+      <div class="process-step">3</div>
+      <h3>Review, save, and travel</h3>
+      <p>Print your itinerary, save it for later, and head out with confidence knowing your trip is organised.</p>
+    </article>
+  </div>
+</section>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner-wrap"></div>
+  <div class="loading-text">Chahat's  travels AI is crafting your trip…</div>
+  <div class="loading-sub">Researching real places, timings, and local tips</div>
+  <div class="loading-steps">
+    <div class="loading-step active" id="step1"><i class="fa-solid fa-magnifying-glass"></i> Analysing destination & preferences</div>
+    <div class="loading-step" id="step2"><i class="fa-solid fa-map-pin"></i> Selecting activities & restaurants</div>
+    <div class="loading-step" id="step3"><i class="fa-solid fa-clock"></i> Optimising day-by-day schedule</div>
+    <div class="loading-step" id="step4"><i class="fa-solid fa-check-circle"></i> Finalising your itinerary</div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="results-header">
+    <div>
+      <h2 id="resultTitle" style="font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.03em;margin-bottom:4px;"></h2>
+      <p id="resultSummary" style="color:var(--text2);font-size:.85rem;max-width:600px;"></p>
+      <div class="results-meta" id="resultMeta"></div>
+    </div>
+    <div class="results-actions">
+      <button class="btn-sm btn-sm-outline" onclick="saveTrip()"><i class="fa-solid fa-bookmark"></i> Save Trip</button>
+      <button class="btn-sm btn-sm-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+      <button class="btn-sm btn-sm-primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-rotate-right"></i> New Trip</button>
+    </div>
+  </div>
+  <div class="results-grid" id="resultsGrid"></div>
+  <div class="budget-card" id="budgetCard" style="display:none">
+    <h3><i class="fa-solid fa-wallet" style="color:var(--accent)"></i> Budget Breakdown</h3>
+    <div class="budget-grid" id="budgetGrid"></div>
+  </div>
+  <div class="tips-card" id="tipsCard" style="display:none">
+    <div class="tip-block" id="packingBlock">
+      <h4><i class="fa-solid fa-suitcase"></i> Packing Tips</h4>
+      <ul id="packingList"></ul>
+    </div>
+    <div class="tip-block" id="infoBlock">
+      <h4><i class="fa-solid fa-circle-info"></i> Good to Know</h4>
+      <ul id="infoList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-header">
+    <div class="section-label"><i class="fa-solid fa-bolt"></i> Why Chahat's Travels</div>
+    <h2 class="section-title">Why Choose Chahat's Travels?</h2>
+    <p class="section-sub">Everything you need to plan the perfect journey, powered by Claude AI.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(56,189,248,0.12);color:#38bdf8"><i class="fa-solid fa-brain"></i></div>
+      <h3>Real AI Planning</h3>
+      <p>Powered by Claude, not templates. Every itinerary is generated fresh with real place names, authentic local food, and tailored timings.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(8,145,178,0.10);color:#0891b2"><i class="fa-solid fa-coins"></i></div>
+      <h3>Budget Aware</h3>
+      <p>Tell us your budget and the AI breaks it down across accommodation, food, transport, and activities — no guesswork.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:var(--accent-soft);color:var(--accent)"><i class="fa-solid fa-lightbulb"></i></div>
+      <h3>Interest-Driven</h3>
+      <p>Pick what you love — food, adventure, history, or shopping — and get a plan that actually matches your travel style.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:var(--gold-soft);color:var(--gold)"><i class="fa-solid fa-clock-rotate-left"></i></div>
+      <h3>Save & Revisit</h3>
+      <p>Save any generated itinerary to your history. Print it, share it, or use it as the base for a future trip.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(244,63,94,0.10);color:#f43f5e"><i class="fa-solid fa-suitcase-rolling"></i></div>
+      <h3>Packing & Tips</h3>
+      <p>Every itinerary comes with destination-specific packing tips and local insights so you're always prepared.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(129,140,248,0.10);color:#818cf8"><i class="fa-solid fa-cloud-sun"></i></div>
+      <h3>Seasonal Advice</h3>
+      <p>The AI factors in the best time to visit your destination and adjusts activity recommendations accordingly.</p>
+    </div>
+  </div>
+
+  <!-- SAVED TRIPS INSIDE FEATURES -->
+  <div class="saved-trips-container">
+    <div class="saved-trips-header">
+      <div>
+        <div class="section-label"><i class="fa-solid fa-bookmark"></i> Your Saved Trips</div>
+        <h3 class="saved-trips-title">Revisit Your Itineraries</h3>
+      </div>
+      <button class="btn-sm btn-sm-outline" onclick="clearSavedTrips()" title="Clear all saved trips"><i class="fa-solid fa-trash"></i> Clear All</button>
+    </div>
+    <div class="saved-trips-grid" id="savedTripsGrid"></div>
+    <div class="empty-state" id="savedTripsEmpty">No saved trips yet. Create and save a trip from the planner to see it here.</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="section-label"><i class="fa-solid fa-chart-line"></i> Our Impact</div>
+    <h2 class="section-title">Trusted by Travellers Worldwide</h2>
+    <p class="section-sub">From solo backpackers to family vacations, Voyara has helped thousands discover the world.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">✈️</div><span class="stat-num">24,800+</span><div class="stat-label">Trips Planned</div></div>
+      <div class="stat-card"><div class="stat-icon">🌍</div><span class="stat-num">190+</span><div class="stat-label">Destinations Covered</div></div>
+      <div class="stat-card"><div class="stat-icon">😊</div><span class="stat-num">18,600+</span><div class="stat-label">Happy Travellers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:10px">
+          <div class="nav-logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+          <span class="nav-logo-text">CHAHAT'S<span>travels</span></span>
+        </a>
+        <p>AI-powered travel planning for the modern explorer. Build personalised itineraries in seconds.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#planner">Plan a Trip</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#stats">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Voyara · Built with ❤️ · GTU Diploma IT</div>
+      <div class="social-icons">
+        <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<button id="chatToggle" class="chat-toggle" aria-label="Open travel assistant" onclick="toggleChatbot()">
+  <i class="fa-solid fa-comments"></i>
+  <span>Ask Chahat</span>
+</button>
+
+<div id="chatWidget" class="chat-widget" aria-live="polite" aria-hidden="true">
+  <div class="chat-header">
+    <div>
+      <div class="chat-title">Chahat's Travel Assistant</div>
+      <div class="chat-subtitle">Ask about itineraries, local tips, or packing advice.</div>
+    </div>
+    <button class="chat-close" onclick="closeChatbot()" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="chat-body">
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-message bot">
+        <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+        <div class="chat-text"><strong>Hi! 👋</strong> I’m Chahat’s Travel Assistant. Ask me for trip ideas, packing tips, or local recommendations.</div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="Type your question..." rows="1" aria-label="Chat message"></textarea>
+      <button id="chatSendBtn" class="btn-sm btn-primary" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
